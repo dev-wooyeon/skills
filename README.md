@@ -3,19 +3,25 @@
 AI를 활용하며 반복적으로 사용하는 스킬 중 유지 필요가 높은 스킬의
 실제 `SKILL.md` 본문을 보관하는 저장소입니다.
 
-각 파일은 로컬 `~/.codex/skills/<skill-name>/SKILL.md`의 원문을 그대로
-복사해 관리합니다.
+기존 Markdown 파일은 로컬 `~/.codex/skills/<skill-name>/SKILL.md`의
+원문을 그대로 복사해 관리합니다. 표준 스킬 폴더가 필요한 경우에는
+`<skill-name>/SKILL.md`와 관련 메타데이터를 함께 보관합니다.
 
-현재는 두 묶음을 관리합니다.
+현재는 세 묶음을 관리합니다.
 
 - `technical-writing/`: 기술 문서 작성 파이프라인
 - `engineering-analysis/`: 엔지니어링 분석과 의사결정 보조
+- `instruction-gate/`: 사용자 지시를 실행 전 분류하는 상시 적용 게이트
 
 ## 디렉터리 구조
 
 ```text
 .
 ├── README.md
+├── instruction-gate/
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
 ├── technical-writing/
 │   ├── technical-writing-pipeline.md
 │   ├── technical-writing-type-selector.md
@@ -28,6 +34,13 @@ AI를 활용하며 반복적으로 사용하는 스킬 중 유지 필요가 높�
     ├── problem-structuring.md
     └── tradeoff-decision.md
 ```
+
+## Instruction Gate
+
+- [instruction-gate/SKILL.md](instruction-gate/SKILL.md)
+  - 실제 `instruction-gate` 스킬 본문
+- [instruction-gate/agents/openai.yaml](instruction-gate/agents/openai.yaml)
+  - 암묵 호출 허용을 포함한 UI/정책 메타데이터
 
 ## Technical Writing
 
@@ -56,6 +69,7 @@ AI를 활용하며 반복적으로 사용하는 스킬 중 유지 필요가 높�
 ## 관리 원칙
 
 - 이 저장소는 요약 설명이 아니라 실제 `SKILL.md` 원문 보관을 우선합니다.
-- 원본은 로컬 `~/.codex/skills/<skill-name>/SKILL.md`입니다.
+- 원본은 로컬 `~/.codex/skills/<skill-name>/SKILL.md` 또는 이 저장소의
+  표준 스킬 폴더입니다.
 - 로컬 스킬이 바뀌면 대응하는 GitHub 파일도 같이 갱신합니다.
 - 파일명은 스킬 이름과 동일하게 유지해 검색성과 식별성을 높입니다.

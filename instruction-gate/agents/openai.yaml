@@ -1,0 +1,7 @@
+interface:
+  display_name: "Instruction Gate"
+  short_description: "Classify instructions before acting"
+  default_prompt: "Use $instruction-gate to decide whether to refute, clarify, or execute my instruction."
+
+policy:
+  allow_implicit_invocation: true
