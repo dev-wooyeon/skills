@@ -1,88 +1,98 @@
 # skills
 
-AI를 활용하며 반복적으로 사용하는 스킬 중 유지 필요가 높은 스킬의
-실제 `SKILL.md` 본문을 보관하는 저장소입니다.
+개발과 문서 작성에 사용하는 AI 에이전트 스킬과 관련 자료를 관리합니다.
+`task-*`, `technical-editor`, `direction-checker`는 개인 프로젝트에서 쓸 수 있도록 정리한 스킬입니다.
 
-기존 Markdown 파일은 로컬 `~/.codex/skills/<skill-name>/SKILL.md`의
-원문을 그대로 복사해 관리합니다. 표준 스킬 폴더가 필요한 경우에는
-`<skill-name>/SKILL.md`와 관련 메타데이터를 함께 보관합니다.
+## 스킬 목록
 
-기존 세 묶음과 아래 개인 작업 스킬을 관리합니다.
+| 스킬 | 용도 |
+| --- | --- |
+| [task-orchestrator](task-orchestrator/SKILL.md) | 다단계 작업의 범위, 검증, 전달과 인계 조율 |
+| [task-planner](task-planner/SKILL.md) | 작업 계획, 성공 조건과 검증 방법 정리 |
+| [task-verifier](task-verifier/SKILL.md) | 변경 사항과 성공 조건을 실제 증거로 검증 |
+| [task-integrator](task-integrator/SKILL.md) | 개인 저장소의 Git 전달, PR과 리뷰 |
+| [task-archivist](task-archivist/SKILL.md) | 작업 맥락 복구, 기술 결정과 인계 |
+| [technical-editor](technical-editor/SKILL.md) | 기술 문서, PR, 안내문과 메시지 작성 |
+| [direction-checker](direction-checker/SKILL.md) | 문제 정의, 설계와 작업 방향 점검 |
+| [instruction-gate](instruction-gate/SKILL.md) | 사용자 지시를 실행 전에 분류 |
 
-- `technical-writing/`: 기술 문서 작성 파이프라인
-- `engineering-analysis/`: 엔지니어링 분석과 의사결정 보조
-- `instruction-gate/`: 사용자 지시를 실행 전 분류하는 상시 적용 게이트
+[engineering-analysis](engineering-analysis/)와 [technical-writing](technical-writing/)에는
+이전에 사용한 스킬 본문을 Markdown 파일로 보관합니다.
+이 파일들은 각각 독립된 `SKILL.md` 폴더가 아니므로 아래 설치 대상에 포함하지 않습니다.
 
-## 디렉터리 구조
+## 구조
 
 ```text
-.
-├── README.md
-├── instruction-gate/
-│   ├── SKILL.md
-│   └── agents/
-│       └── openai.yaml
-├── technical-writing/
-│   ├── technical-writing-pipeline.md
-│   ├── technical-writing-type-selector.md
-│   ├── technical-writing-structure-review.md
-│   └── technical-writing-sentence-polish.md
-└── engineering-analysis/
-    ├── git-analysis.md
-    ├── refactor.md
-    ├── double-check.md
-    ├── problem-structuring.md
-    └── tradeoff-decision.md
+skills/
+├── task-orchestrator/      # 작업 흐름 조율
+├── task-planner/           # 계획과 성공 조건
+├── task-verifier/          # 검증과 완료 판단
+├── task-integrator/        # Git 전달
+├── task-archivist/         # 맥락 복구와 인계
+├── technical-editor/       # 문서 작성과 참조 자료
+├── direction-checker/      # 작업 방향 점검
+├── instruction-gate/       # 지시 분류
+├── work-delivery/          # 공유 참조와 기존 상태 복구 스크립트
+├── engineering-analysis/   # 기존 스킬 본문
+└── technical-writing/      # 기존 스킬 본문
 ```
 
-## Instruction Gate
+`work-delivery/`는 스킬 진입점이 없는 공유 자료입니다.
+`task-orchestrator`와 `task-archivist`가 이 폴더를 참조하므로 함께 설치해야 합니다.
+계정별 Jira 정책과 인증 정보는 포함하지 않습니다.
 
-- [instruction-gate/SKILL.md](instruction-gate/SKILL.md)
-  - 실제 `instruction-gate` 스킬 본문
-- [instruction-gate/agents/openai.yaml](instruction-gate/agents/openai.yaml)
-  - 암묵 호출 허용을 포함한 UI/정책 메타데이터
+## Codex에 설치
 
-## Technical Writing
+저장소를 SSH로 복제한 뒤 저장소 루트에서 실행합니다.
+이 명령은 **기존 폴더가 하나라도 있으면 복사를 중단**합니다.
+기존 설치가 있다면 내용을 비교한 뒤 필요한 변경만 직접 반영하세요.
 
-- [technical-writing/technical-writing-pipeline.md](technical-writing/technical-writing-pipeline.md)
-  - 실제 `technical-writing-pipeline` 스킬 본문
-- [technical-writing/technical-writing-type-selector.md](technical-writing/technical-writing-type-selector.md)
-  - 실제 `technical-writing-type-selector` 스킬 본문
-- [technical-writing/technical-writing-structure-review.md](technical-writing/technical-writing-structure-review.md)
-  - 실제 `technical-writing-structure-review` 스킬 본문
-- [technical-writing/technical-writing-sentence-polish.md](technical-writing/technical-writing-sentence-polish.md)
-  - 실제 `technical-writing-sentence-polish` 스킬 본문
+```sh
+git clone git@github.com:dev-wooyeon/skills.git
+cd skills
+```
 
-## Engineering Analysis
+여러 GitHub 계정을 사용하는 환경에서는 개인 SSH 별칭을 사용하세요.
+예를 들어 이 계정의 `reyu` 별칭이 설정된 환경에서는
+`git@reyu:dev-wooyeon/skills.git`을 사용할 수 있습니다.
 
-- [engineering-analysis/git-analysis.md](engineering-analysis/git-analysis.md)
-  - 실제 `git-analysis` 스킬 본문
-- [engineering-analysis/refactor.md](engineering-analysis/refactor.md)
-  - 실제 `refactor` 스킬 본문
-- [engineering-analysis/double-check.md](engineering-analysis/double-check.md)
-  - 실제 `double-check` 스킬 본문
-- [engineering-analysis/problem-structuring.md](engineering-analysis/problem-structuring.md)
-  - 실제 `problem-structuring` 스킬 본문
-- [engineering-analysis/tradeoff-decision.md](engineering-analysis/tradeoff-decision.md)
-  - 실제 `tradeoff-decision` 스킬 본문
+```sh
+(
+skill_home="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skill_home"
 
-## 관리 원칙
+for name in task-orchestrator task-planner task-verifier task-integrator \
+  task-archivist technical-editor direction-checker work-delivery; do
+  if [ -e "$skill_home/$name" ]; then
+    printf '이미 존재합니다: %s\n' "$skill_home/$name" >&2
+    exit 1
+  fi
+done
 
-- 이 저장소는 요약 설명이 아니라 실제 `SKILL.md` 원문 보관을 우선합니다.
-- 원본은 로컬 `~/.codex/skills/<skill-name>/SKILL.md` 또는 이 저장소의
-  표준 스킬 폴더입니다.
-- 로컬 스킬이 바뀌면 대응하는 GitHub 파일도 같이 갱신합니다.
-- 파일명은 스킬 이름과 동일하게 유지해 검색성과 식별성을 높입니다.
+for name in task-orchestrator task-planner task-verifier task-integrator \
+  task-archivist technical-editor direction-checker work-delivery; do
+  cp -R "$name" "$skill_home/$name"
+done
+)
+```
 
-## 개인 작업 스킬
+설치 후 새 Codex 세션에서 스킬 목록과 필요한 도구 연결을 확인합니다.
+복사만으로 자동 호출, MCP 접근이나 다른 에이전트에서의 동작이 보장되지는 않습니다.
+이 저장소는 각 환경의 전역 `AGENTS.md`를 설치하거나 수정하지 않습니다.
 
-- `task-orchestrator/`, `task-planner/`, `task-verifier/`: 작업 조율, 계획, 검증
-- `task-integrator/`, `task-archivist/`: Git 전달과 작업 인계
-- `technical-editor/`, `direction-checker/`: 글 작성과 작업 방향 점검
-- `work-delivery/`: 위 스킬이 공유하는 참조와 기존 작업 복구 도구
+`instruction-gate`는 별도 스킬입니다. 필요하면 기존 설치를 확인한 뒤
+`instruction-gate/` 폴더를 같은 위치에 복사하세요.
 
-각 스킬 폴더를 `~/.codex/skills/` 아래에 설치한다.
-`work-delivery/`는 단독 스킬이 아니지만 `task-orchestrator`와
-`task-archivist`의 참조가 연결되므로 함께 같은 경로에 둔다.
-복사만으로 모든 호스트에서 자동 호출이나 도구 접근이 보장되지는 않는다.
-기존 파일이 있는 환경에서는 내용을 비교하고 사용자 변경을 보존한다.
+## 갱신과 검증
+
+로컬에서 스킬을 수정했다면 해당 폴더와 필요한 참조 파일을 이 저장소에 반영하고
+변경 내용을 확인한 뒤 커밋합니다. 이 저장소는 로컬 스킬을 자동으로 동기화하지 않습니다.
+반대로 원격 변경을 다른 환경에 적용할 때도 기존 파일과 먼저 비교하세요.
+
+`technical-editor`의 게시 검사 스크립트는 다음 명령으로 검증할 수 있습니다.
+
+```sh
+python3 -m unittest discover -s technical-editor/tests -v
+```
+
+원문과 참조 관계를 보존하고, 인증 정보나 개인 계정 정책을 저장소에 넣지 않습니다.
