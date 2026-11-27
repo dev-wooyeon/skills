@@ -7,7 +7,7 @@ AI를 활용하며 반복적으로 사용하는 스킬 중 유지 필요가 높�
 원문을 그대로 복사해 관리합니다. 표준 스킬 폴더가 필요한 경우에는
 `<skill-name>/SKILL.md`와 관련 메타데이터를 함께 보관합니다.
 
-현재는 세 묶음을 관리합니다.
+기존 세 묶음과 아래 개인 작업 스킬을 관리합니다.
 
 - `technical-writing/`: 기술 문서 작성 파이프라인
 - `engineering-analysis/`: 엔지니어링 분석과 의사결정 보조
@@ -73,3 +73,16 @@ AI를 활용하며 반복적으로 사용하는 스킬 중 유지 필요가 높�
   표준 스킬 폴더입니다.
 - 로컬 스킬이 바뀌면 대응하는 GitHub 파일도 같이 갱신합니다.
 - 파일명은 스킬 이름과 동일하게 유지해 검색성과 식별성을 높입니다.
+
+## 개인 작업 스킬
+
+- `task-orchestrator/`, `task-planner/`, `task-verifier/`: 작업 조율, 계획, 검증
+- `task-integrator/`, `task-archivist/`: Git 전달과 작업 인계
+- `technical-editor/`, `direction-checker/`: 글 작성과 작업 방향 점검
+- `work-delivery/`: 위 스킬이 공유하는 참조와 기존 작업 복구 도구
+
+각 스킬 폴더를 `~/.codex/skills/` 아래에 설치한다.
+`work-delivery/`는 단독 스킬이 아니지만 `task-orchestrator`와
+`task-archivist`의 참조가 연결되므로 함께 같은 경로에 둔다.
+복사만으로 모든 호스트에서 자동 호출이나 도구 접근이 보장되지는 않는다.
+기존 파일이 있는 환경에서는 내용을 비교하고 사용자 변경을 보존한다.
