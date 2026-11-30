@@ -20,6 +20,52 @@
 이전에 사용한 스킬 본문을 Markdown 파일로 보관합니다.
 이 파일들은 각각 독립된 `SKILL.md` 폴더가 아니므로 아래 설치 대상에 포함하지 않습니다.
 
+## 스킬 관계와 작업 흐름
+
+`task-orchestrator`는 다단계 작업에서 필요한 스킬을 선택합니다.
+실선은 스킬 본문의 참조, 점선은 상황에 따라 함께 사용할 수 있는 관계입니다.
+각 스킬은 필요한 작업에 직접 사용할 수도 있습니다.
+
+```mermaid
+flowchart TD
+    O["task-orchestrator<br/>작업 조율"]
+    P["task-planner<br/>계획과 성공 조건"]
+    V["task-verifier<br/>검증"]
+    I["task-integrator<br/>Git 전달"]
+    A["task-archivist<br/>맥락 복구와 인계"]
+    W["work-delivery<br/>공유 참조와 복구 도구"]
+    E["technical-editor<br/>문서 작성"]
+    D["direction-checker<br/>방향 점검"]
+    G["instruction-gate<br/>지시 분류"]
+
+    O --> P
+    O --> V
+    O --> I
+    O --> A
+    O --> W
+    A --> W
+    O -. "문서 작성 시" .-> E
+    O -. "방향 점검 시" .-> D
+    G -. "별도 설치 및 적용 시" .-> O
+```
+
+다음은 구현부터 전달까지 이어지는 작업의 예시입니다.
+작업 성격과 요청 범위에 따라 단계를 생략하거나 반복할 수 있습니다.
+PR 생성, push, 병합과 배포는 현재 요청의 승인 범위에서만 수행합니다.
+
+```mermaid
+flowchart TD
+    R["요청과 기존 맥락 확인"] --> P["계획과 성공 조건 정리<br/>task-planner"]
+    P --> C["구현 또는 조사"]
+    C --> V["결과 검증<br/>task-verifier"]
+    V -->|"수정 필요"| C
+    V -->|"검증 결과 확인"| T{"전달 방식"}
+    T -->|"로컬 결과"| H["결과와 미결 전달"]
+    T -->|"Git 전달을 요청한 경우"| I["커밋 · PR · 리뷰<br/>task-integrator"]
+    I --> H
+    H -->|"인계가 필요한 경우"| A["결정 · 증거 · 다음 행동 기록<br/>task-archivist"]
+```
+
 ## 구조
 
 ```text
