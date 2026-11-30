@@ -14,7 +14,6 @@
 | [task-archivist](task-archivist/SKILL.md) | 작업 맥락 복구, 기술 결정과 인계 |
 | [technical-editor](technical-editor/SKILL.md) | 기술 문서, PR, 안내문과 메시지 작성 |
 | [direction-checker](direction-checker/SKILL.md) | 문제 정의, 설계와 작업 방향 점검 |
-| [instruction-gate](instruction-gate/SKILL.md) | 사용자 지시를 실행 전에 분류 |
 
 [engineering-analysis](engineering-analysis/)와 [technical-writing](technical-writing/)에는
 이전에 사용한 스킬 본문을 Markdown 파일로 보관합니다.
@@ -36,7 +35,6 @@ flowchart TD
     W["work-delivery<br/>공유 참조와 복구 도구"]
     E["technical-editor<br/>문서 작성"]
     D["direction-checker<br/>방향 점검"]
-    G["instruction-gate<br/>지시 분류"]
 
     O --> P
     O --> V
@@ -46,7 +44,6 @@ flowchart TD
     A --> W
     O -. "문서 작성 시" .-> E
     O -. "방향 점검 시" .-> D
-    G -. "별도 설치 및 적용 시" .-> O
 ```
 
 다음은 구현부터 전달까지 이어지는 작업의 예시입니다.
@@ -77,7 +74,6 @@ skills/
 ├── task-archivist/         # 맥락 복구와 인계
 ├── technical-editor/       # 문서 작성과 참조 자료
 ├── direction-checker/      # 작업 방향 점검
-├── instruction-gate/       # 지시 분류
 ├── work-delivery/          # 공유 참조와 기존 상태 복구 스크립트
 ├── engineering-analysis/   # 기존 스킬 본문
 └── technical-writing/      # 기존 스킬 본문
@@ -125,9 +121,6 @@ done
 설치 후 새 Codex 세션에서 스킬 목록과 필요한 도구 연결을 확인합니다.
 복사만으로 자동 호출, MCP 접근이나 다른 에이전트에서의 동작이 보장되지는 않습니다.
 이 저장소는 각 환경의 전역 `AGENTS.md`를 설치하거나 수정하지 않습니다.
-
-`instruction-gate`는 별도 스킬입니다. 필요하면 기존 설치를 확인한 뒤
-`instruction-gate/` 폴더를 같은 위치에 복사하세요.
 
 ## 갱신과 검증
 
