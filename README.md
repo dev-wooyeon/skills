@@ -1,7 +1,7 @@
 # skills
 
 개발과 문서 작성에 사용하는 AI 에이전트 스킬과 관련 자료를 관리합니다.
-`task-*`, `technical-editor`, `direction-checker`는 개인 프로젝트에서 쓸 수 있도록 정리한 스킬입니다.
+`task-*`, `technical-editor`, `direction-checker`, `wild-learning`은 개인 프로젝트에서 쓸 수 있도록 정리한 스킬입니다.
 
 ## 스킬 목록
 
@@ -14,6 +14,7 @@
 | [task-archivist](task-archivist/SKILL.md) | 작업 맥락 복구, 기술 결정과 인계 |
 | [technical-editor](technical-editor/SKILL.md) | 기술 문서, PR, 안내문과 메시지 작성 |
 | [direction-checker](direction-checker/SKILL.md) | 문제 정의, 설계와 작업 방향 점검 |
+| [wild-learning](wild-learning/SKILL.md) | 《야생 학습》의 지도, 옵션, 가설, 액관해 모드로 사고와 학습 진행 |
 
 [engineering-analysis](engineering-analysis/)와 [technical-writing](technical-writing/)에는
 이전에 사용한 스킬 본문을 Markdown 파일로 보관합니다.
@@ -46,6 +47,31 @@ flowchart TD
     O -. "방향 점검 시" .-> D
 ```
 
+`wild-learning`은 이 흐름과 별개로 모든 대화에 적용하는 사고 틀입니다.
+작업 중에는 조사(지도), 대안 비교(옵션), 예측과 검증 방법(가설), 실행 결과 보고(액관해)의 형태로 나타납니다.
+
+### wild-learning 사용법
+
+상황에 맞는 모드를 스스로 고르므로 평소처럼 말하면 됩니다. 특정 모드로 바로 들어가고 싶을 때 다음 표현을 씁니다.
+
+| 모드 | 하는 일 | 예시 표현 |
+| --- | --- | --- |
+| 지도 | 목표, 현재 위치, 자원, 제약, 모르는 영역 파악 | "막막해", "어디서부터 해야 할지 모르겠어" |
+| 옵션 | 대안과 경로를 넓게 탐색 | "다른 방법 없을까", "대안 3개만" |
+| 가설 | 예측과 작은 실험으로 좁히기 | "뭐부터 해볼까", "오늘 1시간 안에 해볼 수 있는 거" |
+| 액관해 | 액션, 관찰, 해석을 나눠 배움 추출 | "해봤는데 안 돼", "회고해줘" |
+
+`/wild-learning`으로 직접 부르거나 "[모드: 옵션]으로 가줘"처럼 모드를 지정할 수도 있습니다.
+
+스킬 설명만으로는 모든 대화에서 호출된다고 보장할 수 없습니다.
+항상 적용하려면 전역 지침 파일(Claude Code는 `~/.claude/CLAUDE.md`, Codex는 `AGENTS.md`)에 다음과 같은 내용을 직접 추가합니다.
+
+```markdown
+## 야생 학습 모드
+
+모든 대화의 사고 틀로 `wild-learning` 스킬(지도, 옵션, 가설, 액관해)을 따른다. 세션에서 처음 실질적인 응답을 하기 전에 스킬을 읽고, 실질적인 응답은 첫 줄에 `[모드: …]`를 표시한다. 이 지침보다 프로젝트의 필수 절차와 위 작업 지침이 우선한다.
+```
+
 다음은 구현부터 전달까지 이어지는 작업의 예시입니다.
 작업 성격과 요청 범위에 따라 단계를 생략하거나 반복할 수 있습니다.
 PR 생성, push, 병합과 배포는 현재 요청의 승인 범위에서만 수행합니다.
@@ -74,6 +100,7 @@ skills/
 ├── task-archivist/         # 맥락 복구와 인계
 ├── technical-editor/       # 문서 작성과 참조 자료
 ├── direction-checker/      # 작업 방향 점검
+├── wild-learning/          # 야생 학습 네 가지 모드
 ├── work-delivery/          # 공유 참조와 기존 상태 복구 스크립트
 ├── engineering-analysis/   # 기존 스킬 본문
 └── technical-writing/      # 기존 스킬 본문
@@ -104,7 +131,7 @@ skill_home="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$skill_home"
 
 for name in task-orchestrator task-planner task-verifier task-integrator \
-  task-archivist technical-editor direction-checker work-delivery; do
+  task-archivist technical-editor direction-checker wild-learning work-delivery; do
   if [ -e "$skill_home/$name" ]; then
     printf '이미 존재합니다: %s\n' "$skill_home/$name" >&2
     exit 1
@@ -112,7 +139,7 @@ for name in task-orchestrator task-planner task-verifier task-integrator \
 done
 
 for name in task-orchestrator task-planner task-verifier task-integrator \
-  task-archivist technical-editor direction-checker work-delivery; do
+  task-archivist technical-editor direction-checker wild-learning work-delivery; do
   cp -R "$name" "$skill_home/$name"
 done
 )
