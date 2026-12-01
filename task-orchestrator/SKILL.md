@@ -14,6 +14,7 @@ description: "다단계 개인 프로젝트 작업의 범위, 검증, 전달과 
 구현은 [검증](../task-verifier/SKILL.md), Git 전달은 [전달](../task-integrator/SKILL.md),
 이어받기와 인계는 [기록](../task-archivist/SKILL.md)을 따른다.
 계획 작성이 필요하면 [계획](../task-planner/SKILL.md)을 따른다.
+클래스, 모듈, 경계를 새로 만들거나 리팩터링할 때는 [설계](../software-architect/SKILL.md)를 따른다.
 
 합의된 범위의 조사, 구현, 검증은 이어서 수행한다.
 외부 발송, 게시, 병합, 배포는 현재 요청의 승인 범위를 따른다.

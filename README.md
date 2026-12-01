@@ -6,7 +6,7 @@
 
 계획부터 검증, Git 전달, 인계, 학습 방식까지 일하는 방식을 스킬로 정리합니다.
 
-![skills](https://img.shields.io/badge/skills-8-2ea44f?style=flat-square)
+![skills](https://img.shields.io/badge/skills-11-2ea44f?style=flat-square)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-supported-d97757?style=flat-square)
 ![Codex](https://img.shields.io/badge/Codex-supported-111111?style=flat-square)
 ![lang](https://img.shields.io/badge/lang-한국어-blue?style=flat-square)
@@ -42,6 +42,9 @@
 | :--- | :--- |
 | ✍️ [**technical-editor**](technical-editor/SKILL.md) | 기술 문서, PR, 안내문과 메시지 작성 |
 | 🧭 [**direction-checker**](direction-checker/SKILL.md) | 문제 정의, 설계와 작업 방향 점검 |
+| 🏛️ [**software-architect**](software-architect/SKILL.md) | 책임 배치, 경계와 의존성 방향, 도입 비용, 점진 전환 판단 |
+| 🔎 [**evidence-analyst**](evidence-analyst/SKILL.md) | 보고와 기록에서 사실, 해석, 추정을 구분하고 근거 수준에 맞게 결론 내리기 |
+| ⚙️ [**automation-engineer**](automation-engineer/SKILL.md) | 반복 작업을 그대로 둘지, 스크립트, 스킬, 훅으로 옮길지 판단하고 안전하게 설계 |
 
 ### 사고 틀
 
@@ -71,22 +74,33 @@ flowchart TD
     W["📦 work-delivery<br/>공유 참조와 복구 도구"]
     E["✍️ technical-editor<br/>문서 작성"]
     D["🧭 direction-checker<br/>방향 점검"]
+    S["🏛️ software-architect<br/>설계 판단"]
+    N["🔎 evidence-analyst<br/>근거 구분"]
 
     O --> P
     O --> V
     O --> I
     O --> A
     O --> W
+    O --> S
     A --> W
+    V --> S
+    V --> N
+    A --> N
+    E --> N
+    D --> N
+    D --> S
     O -. "문서 작성 시" .-> E
     O -. "방향 점검 시" .-> D
 
     classDef hub fill:#fff4e6,stroke:#d97757,stroke-width:2px,color:#000
     classDef core fill:#eef6ff,stroke:#4a90d9,color:#000
     classDef aux fill:#f3f3f3,stroke:#999,stroke-dasharray:4 3,color:#000
+    classDef shared fill:#eefbea,stroke:#3fa34d,color:#000
     class O hub
-    class P,V,I,A,W core
+    class P,V,I,A,W,S core
     class E,D aux
+    class N shared
 ```
 
 ### 구현부터 전달까지
@@ -191,7 +205,8 @@ skill_home="${CODEX_HOME:-$HOME/.codex}/skills"
 mkdir -p "$skill_home"
 
 for name in task-orchestrator task-planner task-verifier task-integrator \
-  task-archivist technical-editor direction-checker wild-learning work-delivery; do
+  task-archivist technical-editor direction-checker software-architect \
+  evidence-analyst automation-engineer wild-learning work-delivery; do
   if [ -e "$skill_home/$name" ]; then
     printf '이미 존재합니다: %s\n' "$skill_home/$name" >&2
     exit 1
@@ -199,7 +214,8 @@ for name in task-orchestrator task-planner task-verifier task-integrator \
 done
 
 for name in task-orchestrator task-planner task-verifier task-integrator \
-  task-archivist technical-editor direction-checker wild-learning work-delivery; do
+  task-archivist technical-editor direction-checker software-architect \
+  evidence-analyst automation-engineer wild-learning work-delivery; do
   cp -R "$name" "$skill_home/$name"
 done
 )
@@ -230,6 +246,9 @@ skills/
 ├── task-archivist/         # 맥락 복구와 인계
 ├── technical-editor/       # 문서 작성과 참조 자료
 ├── direction-checker/      # 작업 방향 점검
+├── software-architect/     # 설계 판단
+├── evidence-analyst/       # 사실, 해석, 추정 구분
+├── automation-engineer/    # 반복 작업의 시스템화 판단
 ├── wild-learning/          # 야생 학습 네 가지 모드
 ├── work-delivery/          # 공유 참조와 기존 상태 복구 스크립트
 ├── engineering-analysis/   # 이전 스킬 본문 보관
